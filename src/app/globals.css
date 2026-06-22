@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   "Notary" palette — warm cream + deep maroon/burgundy + dusty
+   rose + brown ink. Elegant, premium, editorial legal look.
+   ============================================================ */
+:root {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --ink: #3f2b28;
+  --maroon: #7a3142;
+  --blush: #c05a6e;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  /* Warm oatmeal cream with soft maroon/rose glows in the corners */
+  background-color: #ece4d6;
+  background-image:
+    radial-gradient(at 8% 4%, rgba(192, 90, 110, 0.16) 0px, transparent 45%),
+    radial-gradient(at 96% 8%, rgba(122, 49, 66, 0.14) 0px, transparent 42%),
+    radial-gradient(at 92% 96%, rgba(192, 90, 110, 0.16) 0px, transparent 45%),
+    radial-gradient(at 4% 92%, rgba(122, 49, 66, 0.10) 0px, transparent 40%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Frosted card on cream */
+.glass {
+  background: rgba(250, 246, 238, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(221, 210, 191, 0.8);
+  box-shadow: 0 14px 44px rgba(122, 49, 66, 0.1);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d2b9b0 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(#b9697a, #7a3142);
+  border-radius: 9999px;
+}
+
+/* Entrance */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.float-in {
+  animation: floatIn 0.35s ease-out both;
+}
+
+/* Primary accent — maroon → dusty rose (CTAs, active tabs, user bubble) */
+.accent-grad {
+  background-image: linear-gradient(135deg, #7a3142, #c05a6e);
+}
+
+/* Brand wordmark — maroon → rose foil */
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.brand-text {
+  background: linear-gradient(90deg, #5e2533, #a8455a, #c05a6e, #a8455a, #5e2533);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 8s ease-in-out infinite;
+}
